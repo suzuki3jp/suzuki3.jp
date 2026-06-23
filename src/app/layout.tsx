@@ -15,6 +15,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://suzuki3.jp"),
   title: "suzuki3jp",
   description:
     "Software Engineer specializing in modern web development with React, Next.js, and TypeScript.",
