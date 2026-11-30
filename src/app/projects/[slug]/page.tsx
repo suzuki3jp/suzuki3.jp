@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { mdxComponents } from "@/components/mdx-components";
 import { ImageSlideshow } from "@/features/projects/components/image-slideshow";
 import {
   getProjectBySlug,
@@ -15,6 +14,11 @@ import {
   formatDuration,
   formatPeriod,
 } from "@/features/shared/date-utils";
+import {
+  createMdxComponentsWithHeadingIds,
+  getTableOfContents,
+  TableOfContents,
+} from "@/features/shared/table-of-contents";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -32,6 +36,9 @@ export default async function ProjectPage({ params }: Props) {
   if (!project) {
     notFound();
   }
+
+  const tableOfContents = getTableOfContents(project.content);
+  const components = createMdxComponentsWithHeadingIds();
 
   return (
     <main className="min-h-screen bg-background">
@@ -84,8 +91,10 @@ export default async function ProjectPage({ params }: Props) {
             </div>
           </header>
 
+          <TableOfContents items={tableOfContents} />
+
           <div className="prose prose-neutral dark:prose-invert max-w-none">
-            <MDXRemote source={project.content} components={mdxComponents} />
+            <MDXRemote source={project.content} components={components} />
           </div>
         </article>
       </div>

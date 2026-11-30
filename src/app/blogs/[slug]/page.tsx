@@ -2,10 +2,14 @@ import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
-import { mdxComponents } from "@/components/mdx-components";
 import { Badge } from "@/components/ui/badge";
 import { getPostBySlug, getPostSlugs } from "@/features/blog/get-articles";
 import { formatDate } from "@/features/shared/date-utils";
+import {
+  createMdxComponentsWithHeadingIds,
+  getTableOfContents,
+  TableOfContents,
+} from "@/features/shared/table-of-contents";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -24,6 +28,9 @@ export default async function BlogPostPage({ params }: Props) {
     notFound();
   }
 
+  const tableOfContents = getTableOfContents(post.content);
+  const components = createMdxComponentsWithHeadingIds();
+
   return (
     <main className="min-h-screen bg-background">
       <article className="mx-auto max-w-3xl px-6 py-16 md:py-24">
@@ -36,7 +43,7 @@ export default async function BlogPostPage({ params }: Props) {
         </Link>
 
         <header className="mb-12">
-          <h1 className="mb-4 font-medium text-4xl text-balance tracking-tight">
+          <h1 className="mb-4 text-balance font-medium text-4xl tracking-tight">
             {post.title}
           </h1>
           <div className="flex items-center gap-3 text-muted-foreground text-sm">
@@ -56,8 +63,10 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
         </header>
 
-        <div className="prose prose-neutral max-w-none dark:prose-invert">
-          <MDXRemote source={post.content} components={mdxComponents} />
+        <TableOfContents items={tableOfContents} />
+
+        <div className="prose prose-neutral dark:prose-invert max-w-none">
+          <MDXRemote source={post.content} components={components} />
         </div>
       </article>
     </main>
