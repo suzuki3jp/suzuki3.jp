@@ -1,6 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 
-const SKILLS = ["TypeScript", "React", "Next.js", "Go", "Python"] as const;
+const SKILLS = ["TypeScript", "React", "Next.js", "Go"] as const;
 
 export function AboutSection() {
   return (
@@ -9,8 +9,7 @@ export function AboutSection() {
         About
       </h2>
       <p className="text-foreground leading-relaxed">
-        29卒の学生です。現在は特にフロントエンドに興味があり、React / Next.js
-        を中心に、個人やチームでWeb開発に取り組んでいます。
+        29卒の学生です。元々フロントエンドをメインにしていましたが、最近はバックエンドやインフラにも興味を持ち、幅広く学んでおり、個人開発やチーム開発に取り組んでいます。
       </p>
       <div className="mt-4 flex flex-wrap gap-2">
         {SKILLS.map((skill) => (
