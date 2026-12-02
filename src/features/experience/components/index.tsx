@@ -12,7 +12,7 @@ const EXPERIENCES: Experience[] = [
     company: "ピクシブ株式会社",
     role: "アルバイト",
     start: "2026-01",
-    description: "長期インターンに引き続き、pixiv.net の開発に参加。",
+    description: "長期インターンに引き続き、pixiv.net の開発に参加。フロントエンドの実装タスクに限らず、機能に関する意思決定レコードの作成から、フロントエンド・バックエンドの実装まで幅広く担当しています。",
   },
   {
     company: "ピクシブ株式会社",

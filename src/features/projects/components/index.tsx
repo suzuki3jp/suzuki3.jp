@@ -2,7 +2,7 @@ import { ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { formatPeriod } from "@/features/shared/date-utils";
+import { formatPeriod, parseDate } from "@/features/shared/date-utils";
 import { getProjects } from "../get-projects";
 import { ImageSlideshow } from "./image-slideshow";
 
@@ -32,7 +32,7 @@ export function ProjectsSection() {
         </Button>
       </div>
       <div className="grid gap-6 md:grid-cols-2">
-        {projects.map((project) => (
+        {projects.sort((a, b) => parseDate(b.start).getTime() - parseDate(a.start).getTime()).map((project) => (
           <div
             key={project.slug}
             className="overflow-hidden rounded-lg border border-border"

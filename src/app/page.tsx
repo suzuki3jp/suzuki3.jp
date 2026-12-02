@@ -23,7 +23,7 @@ export default function PortfolioPage() {
             />
             <div>
               <h1 className="font-medium text-4xl tracking-tight">suzuki3jp</h1>
-              <p className="mt-2 text-muted-foreground">Frontend Engineer</p>
+              <p className="mt-2 text-muted-foreground">Student Engineer</p>
             </div>
           </div>
           <div className="flex items-center gap-3">

@@ -16,7 +16,7 @@ export interface Article {
 
 /**
  * ブログ記事の frontmatter
- */
+*/
 export interface PostFrontmatter {
   title: string;
   date: string;
