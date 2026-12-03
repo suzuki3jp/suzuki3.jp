@@ -1,5 +1,6 @@
 import { type ComponentProps, isValidElement, type ReactNode } from "react";
 import { mdxComponents } from "@/components/mdx-components";
+import { cn } from "@/lib/utils";
 
 export interface TableOfContentsItem {
   id: string;
@@ -35,35 +36,6 @@ export function getTableOfContents(content: string): TableOfContentsItem[] {
   }
 
   return headings;
-}
-
-export function TableOfContents({ items }: { items: TableOfContentsItem[] }) {
-  if (items.length === 0) {
-    return null;
-  }
-
-  return (
-    <nav
-      aria-label="Table of contents"
-      className="mb-10 rounded-lg border border-border bg-muted/30 px-5 py-4"
-    >
-      <h2 className="mb-3 font-medium text-muted-foreground text-sm uppercase tracking-wider">
-        Contents
-      </h2>
-      <ol className="space-y-2 text-sm">
-        {items.map((item) => (
-          <li key={item.id} className={item.depth === 3 ? "pl-4" : undefined}>
-            <a
-              href={`#${item.id}`}
-              className="text-muted-foreground transition-colors hover:text-foreground"
-            >
-              {item.text}
-            </a>
-          </li>
-        ))}
-      </ol>
-    </nav>
-  );
 }
 
 export function createMdxComponentsWithHeadingIds() {
@@ -108,7 +80,7 @@ function createHeadingComponent(Tag: "h2" | "h3", existingIds: Set<string>) {
         : createHeadingId(getNodeText(children), existingIds);
 
     return (
-      <Tag {...props} id={id}>
+      <Tag {...props} className={cn("scroll-mt-20", props.className)} id={id}>
         {children}
       </Tag>
     );

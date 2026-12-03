@@ -9,6 +9,7 @@ import {
   getProjectBySlug,
   getProjectSlugs,
 } from "@/features/projects/get-projects";
+import { ArticleLayout } from "@/features/shared/article-layout";
 import {
   calcDuration,
   formatDuration,
@@ -17,7 +18,6 @@ import {
 import {
   createMdxComponentsWithHeadingIds,
   getTableOfContents,
-  TableOfContents,
 } from "@/features/shared/table-of-contents";
 
 interface Props {
@@ -42,62 +42,63 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <main className="min-h-screen bg-background">
-      <div className="mx-auto max-w-3xl px-6 py-16 md:py-24">
-        <Link
-          href="/"
-          className="mb-8 inline-flex items-center gap-2 text-muted-foreground text-sm transition-colors hover:text-foreground"
-        >
-          <ArrowLeft className="size-4" />
-          Back to Home
-        </Link>
+      <ArticleLayout
+        items={tableOfContents}
+        header={
+          <>
+            <Link
+              href="/"
+              className="mb-8 inline-flex items-center gap-2 text-muted-foreground text-sm transition-colors hover:text-foreground"
+            >
+              <ArrowLeft className="size-4" />
+              Back to Home
+            </Link>
 
-        <article>
-          <div className="mb-8 overflow-hidden rounded-lg">
-            <ImageSlideshow images={project.thumbnails} alt={project.title} />
-          </div>
+            <div className="mb-8 overflow-hidden rounded-lg">
+              <ImageSlideshow images={project.thumbnails} alt={project.title} />
+            </div>
 
-          <header className="mb-8">
-            <div className="mb-4 flex items-start justify-between">
-              <h1 className="font-bold text-3xl tracking-tight">
-                {project.title}
-              </h1>
-              <div className="flex space-x-4">
-                <span className="my-auto text-muted-foreground text-sm">
-                  {formatPeriod(project.start, project.end)}・
-                  {formatDuration(calcDuration(project.start, project.end))}
-                </span>
+            <header className="mb-8">
+              <div className="mb-4 flex items-start justify-between">
+                <h1 className="font-bold text-3xl tracking-tight">
+                  {project.title}
+                </h1>
+                <div className="flex space-x-4">
+                  <span className="my-auto text-muted-foreground text-sm">
+                    {formatPeriod(project.start, project.end)}・
+                    {formatDuration(calcDuration(project.start, project.end))}
+                  </span>
 
-                {project.link && (
-                  <Button variant="outline" size="icon" asChild>
-                    <Link
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <ExternalLink className="size-4" />
-                      <span className="sr-only">外部リンク</span>
-                    </Link>
-                  </Button>
-                )}
+                  {project.link && (
+                    <Button variant="outline" size="icon" asChild>
+                      <Link
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <ExternalLink className="size-4" />
+                        <span className="sr-only">外部リンク</span>
+                      </Link>
+                    </Button>
+                  )}
+                </div>
               </div>
-            </div>
-            <p className="mb-4 text-muted-foreground">{project.description}</p>
-            <div className="flex flex-wrap gap-2">
-              {project.tags.map((tag) => (
-                <Badge key={tag} variant="secondary">
-                  {tag}
-                </Badge>
-              ))}
-            </div>
-          </header>
-
-          <TableOfContents items={tableOfContents} />
-
-          <div className="prose prose-neutral dark:prose-invert max-w-none">
-            <MDXRemote source={project.content} components={components} />
-          </div>
-        </article>
-      </div>
+              <p className="mb-4 text-muted-foreground">
+                {project.description}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {project.tags.map((tag) => (
+                  <Badge key={tag} variant="secondary">
+                    {tag}
+                  </Badge>
+                ))}
+              </div>
+            </header>
+          </>
+        }
+      >
+        <MDXRemote source={project.content} components={components} />
+      </ArticleLayout>
     </main>
   );
 }
