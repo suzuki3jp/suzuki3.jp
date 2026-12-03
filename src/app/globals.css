@@ -143,8 +143,12 @@
   @apply text-2xl font-medium mb-3 mt-6 pb-2 border-b-2 border-border;
 }
 
+.prose h2:not(:first-child) {
+  @apply mt-16;
+}
+
 .prose h3 {
-  @apply text-xl font-medium mb-2 mt-4 pb-1 border-b-2 border-border;
+  @apply text-xl font-medium mb-2 mt-8 pb-1 border-b-2 border-border;
 }
 
 .prose p {
